@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Program Clase | Pilates cu Mihaela — Tulcea</title>
+  <meta name="description" content="Programul claselor de pilates și steppere cu Mihaela în Tulcea. Luni, Miercuri, Joi — ore fixe, grupe de 15-20 persoane.">
+  <link rel="canonical" href="https://pilatesmihaela.ro/program.html">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ecru:     #FAFAFA;
+      --terra:    #F97316;
+      --terra-dk: #EA6A09;
+      --sage:     #6BAB8B;
+      --sage-lt:  #F0FDF4;
+      --dark:     #1C1917;
+      --muted:    #78716C;
+      --card:     #FFF7ED;
+      --white:    #FFFFFF;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans:  'DM Sans', system-ui, sans-serif;
+      --r: 12px; --r-lg: 24px;
+      --sh:   0 4px 24px rgba(28,25,23,.08);
+      --sh-h: 0 14px 44px rgba(28,25,23,.15);
+      --pad: clamp(4rem, 8vw, 7rem);
+      --w:   1200px;
+      --gx:  clamp(1.25rem, 4vw, 3rem);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body { font-family: var(--sans); background: var(--ecru); color: var(--dark); line-height: 1.65; overflow-x: hidden; }
+    img  { max-width: 100%; display: block; }
+    a    { color: inherit; text-decoration: none; }
+    button { cursor: pointer; }
+
+    h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; line-height: 1.12; }
+    h1 { font-size: clamp(2.5rem, 5vw, 4.2rem); }
+    h2 { font-size: clamp(2rem, 3.5vw, 3rem); }
+    h3 { font-size: clamp(1.25rem, 2vw, 1.7rem); }
+    p  { font-size: clamp(.95rem, 1.4vw, 1.05rem); color: var(--muted); }
+
+    .label {
+      font-family: var(--sans); font-size: .72rem; font-weight: 500;
+      letter-spacing: .22em; text-transform: uppercase; color: var(--terra);
+    }
+
+    .wrap   { max-width: var(--w); margin: 0 auto; padding: 0 var(--gx); }
+    section { padding: var(--pad) 0; }
+
+    /* ── NAV ── */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      padding: 1rem 0;
+      background: rgba(250,250,250,.92);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 1px 0 rgba(28,25,23,.09);
+    }
+    .nav-row { display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { font-family: var(--serif); font-size: 1.25rem; font-weight: 600; color: var(--dark); }
+    .nav-logo em { font-style: normal; color: var(--terra); }
+    .nav-links { display: flex; align-items: center; gap: 1.4rem; }
+    .nav-links a {
+      font-size: .86rem; font-weight: 400; color: var(--dark);
+      transition: color .2s; white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--terra); }
+    .nav-program {
+      background: var(--terra); color: var(--white) !important;
+      padding: .42rem 1rem; border-radius: 50px; font-weight: 500 !important;
+      transition: background .2s;
+    }
+    .nav-program:hover { background: var(--terra-dk) !important; }
+    .nav-right { display: flex; align-items: center; gap: .75rem; }
+    .nav-wa {
+      display: inline-flex; align-items: center; gap: .45rem;
+      background: var(--terra); color: var(--white);
+      padding: .5rem 1.2rem; border-radius: 50px;
+      font-size: .85rem; font-weight: 500;
+      transition: background .2s, transform .2s;
+    }
+    .nav-wa:hover { background: var(--terra-dk); transform: translateY(-1px); }
+    .nav-wa svg { width: 15px; height: 15px; }
+    .nav-burger {
+      display: none; flex-direction: column; justify-content: center;
+      background: none; border: none; padding: .4rem; gap: 5px; cursor: pointer;
+    }
+    .nav-burger span {
+      display: block; width: 22px; height: 2px;
+      background: var(--dark); border-radius: 2px;
+      transition: transform .3s, opacity .3s;
+    }
+    .nav-burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-burger.open span:nth-child(2) { opacity: 0; }
+    .nav-burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    @media (max-width: 900px) {
+      .nav-links {
+        display: none; position: absolute; top: 100%; left: 0; right: 0;
+        background: var(--white); box-shadow: 0 8px 24px rgba(0,0,0,.1);
+        padding: 1.2rem var(--gx); flex-direction: column; align-items: flex-start;
+        gap: 1rem; z-index: 199;
+      }
+      .nav-links.open { display: flex; }
+      .nav-burger { display: flex; }
+    }
+
+    /* ── PAGE HERO ── */
+    .page-hero {
+      padding-top: calc(var(--pad) + 4rem);
+      padding-bottom: var(--pad);
+      background: var(--white);
+      text-align: center;
+    }
+    .page-hero .label { display: block; margin-bottom: .75rem; }
+    .page-hero h1 { margin-bottom: .9rem; }
+    .page-hero p  { max-width: 52ch; margin: 0 auto; }
+
+    /* ── SCHEDULE ── */
+    .schedule { background: var(--ecru); }
+    .schedule-intro {
+      text-align: center; max-width: 52ch; margin: 0 auto 3.5rem;
+    }
+    .schedule-intro .label { display: block; margin-bottom: .75rem; }
+    .schedule-intro h2     { margin-bottom: .9rem; }
+
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .day-card {
+      background: var(--white);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      box-shadow: var(--sh);
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .day-card:hover { transform: translateY(-6px); box-shadow: var(--sh-h); }
+
+    .day-header {
+      background: var(--terra); color: var(--white);
+      padding: 1.4rem 1.6rem;
+    }
+    .day-header h3 {
+      color: var(--white);
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      margin-bottom: .2rem;
+    }
+    .day-header .day-sub {
+      font-size: .75rem; opacity: .82;
+      letter-spacing: .12em; text-transform: uppercase;
+    }
+
+    .day-body { padding: 1.6rem; }
+
+    .class-slot {
+      display: flex; gap: 1rem; align-items: flex-start;
+      padding: 1.1rem 0;
+      border-bottom: 1px solid rgba(28,25,23,.07);
+    }
+    .class-slot:last-child { border-bottom: none; padding-bottom: 0; }
+    .class-slot:first-child { padding-top: 0; }
+
+    .slot-time {
+      flex-shrink: 0; min-width: 58px;
+      font-family: var(--serif); font-size: 1.5rem; font-weight: 600;
+      color: var(--terra); line-height: 1;
+    }
+    .slot-time small {
+      display: block; font-size: .65rem; font-family: var(--sans);
+      color: var(--muted); font-weight: 400; letter-spacing: .08em;
+      text-transform: uppercase; margin-top: .2rem;
+    }
+
+    .slot-info {}
+    .slot-name {
+      font-weight: 500; color: var(--dark); font-size: .97rem;
+      margin-bottom: .3rem;
+    }
+    .slot-tag {
+      display: inline-block; font-size: .7rem; font-weight: 500;
+      color: var(--muted); letter-spacing: .06em;
+    }
+    .slot-tag.orange { color: var(--terra); }
+
+    /* ── OBJECTS ── */
+    .objects { background: var(--card); }
+    .objects-intro {
+      text-align: center; max-width: 52ch; margin: 0 auto 3rem;
+    }
+    .objects-intro .label { display: block; margin-bottom: .75rem; }
+    .objects-intro h2     { margin-bottom: .9rem; }
+
+    .obj-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+
+    .obj-card {
+      background: var(--white); border-radius: var(--r-lg);
+      padding: 1.8rem 1.6rem;
+      display: flex; flex-direction: column; align-items: flex-start; gap: .9rem;
+      box-shadow: var(--sh);
+      transition: transform .3s, box-shadow .3s;
+    }
+    .obj-card:hover { transform: translateY(-4px); box-shadow: var(--sh-h); }
+
+    .obj-icon {
+      width: 50px; height: 50px; border-radius: 50%;
+      background: var(--sage-lt);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .obj-icon svg {
+      width: 22px; height: 22px;
+      stroke: var(--sage); fill: none; stroke-width: 1.5;
+    }
+    .obj-name { font-family: var(--serif); font-size: 1.3rem; color: var(--dark); }
+    .obj-desc { font-size: .88rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── CTA ── */
+    .cta {
+      background: var(--terra); color: var(--white);
+      text-align: center; padding: var(--pad) 0;
+      position: relative; overflow: hidden;
+    }
+    .cta::before, .cta::after {
+      content: ''; position: absolute; border-radius: 50%;
+    }
+    .cta::before {
+      width: 55%; height: 160%; top: -30%; left: -8%;
+      background: rgba(255,255,255,.06);
+    }
+    .cta::after {
+      width: 45%; height: 140%; bottom: -35%; right: -4%;
+      background: rgba(0,0,0,.05);
+    }
+    .cta .wrap { position: relative; z-index: 1; }
+    .cta h2 { color: var(--white); margin-bottom: 1rem; }
+    .cta > .wrap > p { color: rgba(255,255,255,.82); font-size: 1.05rem; margin-bottom: 2.5rem; }
+
+    .btn-w {
+      display: inline-flex; align-items: center; gap: .55rem;
+      background: var(--white); color: var(--terra);
+      padding: .88rem 2rem; border-radius: 50px;
+      font-size: 1rem; font-weight: 500;
+      transition: background .2s, transform .2s, box-shadow .2s;
+    }
+    .btn-w:hover { background: var(--ecru); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,.14); }
+    .btn-w svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark); color: rgba(253,250,247,.45);
+      text-align: center; padding: 1.4rem var(--gx); font-size: .8rem;
+    }
+    footer a { color: rgba(253,250,247,.65); transition: color .2s; }
+    footer a:hover { color: var(--white); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .schedule-grid { grid-template-columns: 1fr; }
+      .obj-grid      { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .obj-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAV ── -->
+<nav class="nav">
+  <div class="wrap">
+    <div class="nav-row">
+      <a href="index.html" class="nav-logo">Pilates cu <em>Mihaela</em></a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html#despre">Despre</a>
+        <a href="index.html#servicii">Servicii</a>
+        <a href="index.html#galerie">Galerie</a>
+        <a href="index.html#testimoniale">Testimoniale</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="index.html#contact">Contact</a>
+        <a href="program.html" class="nav-program">Program</a>
+      </div>
+      <div class="nav-right">
+        <button class="nav-burger" id="navBurger" aria-label="Meniu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <a class="nav-wa"
+           href="https://wa.me/40745996636?text=Buna%20ziua%2C%20as%20dori%20informatii%20despre%20clasele%20de%20pilates!"
+           target="_blank" rel="noopener" aria-label="Contactează pe WhatsApp">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+            <path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.533 5.855L.057 23.215a.75.75 0 0 0 .928.928l5.36-1.476A11.953 11.953 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22.5A10.5 10.5 0 0 1 6.562 20.9l-.385-.23-3.181.875.875-3.181-.23-.385A10.5 10.5 0 1 1 12 22.5z"/>
+          </svg>
+          WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ─── PAGE HERO ── -->
+<section class="page-hero">
+  <div class="wrap">
+    <span class="label">Orar săptămânal</span>
+    <h1>Programul claselor</h1>
+    <p>Clase de pilates și steppere în Tulcea — trei zile pe săptămână, ore fixe, grupe de 15–20 de persoane.</p>
+  </div>
+</section>
+
+<!-- ─── SCHEDULE ── -->
+<section class="schedule">
+  <div class="wrap">
+    <div class="schedule-intro">
+      <span class="label">Săptămânal</span>
+      <h2>Luni · Miercuri · Joi</h2>
+      <p>Fiecare zi are două ore — alege ce se potrivește programului și nivelului tău.</p>
+    </div>
+    <div class="schedule-grid">
+
+      <div class="day-card">
+        <div class="day-header">
+          <h3>Luni</h3>
+          <span class="day-sub">2 clase disponibile</span>
+        </div>
+        <div class="day-body">
+          <div class="class-slot">
+            <div class="slot-time">17:00 <small>ora</small></div>
+            <div class="slot-info">
+              <div class="slot-name">Pilates cu Obiecte</div>
+              <span class="slot-tag orange">Corzi · Mingi · Bastoane · Gantere</span>
+            </div>
+          </div>
+          <div class="class-slot">
+            <div class="slot-time">18:30 <small>ora</small></div>
+            <div class="slot-info">
+              <div class="slot-name">Steppere</div>
+              <span class="slot-tag">Cardio &amp; Tonifiere</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="day-card">
+        <div class="day-header">
+          <h3>Miercuri</h3>
+          <span class="day-sub">2 clase disponibile</span>
+        </div>
+        <div class="day-body">
+          <div class="class-slot">
+            <div class="slot-time">17:00 <small>ora</small></div>
+            <div class="slot-info">
+              <div class="slot-name">Steppere</div>
+              <span class="slot-tag">Cardio &amp; Tonifiere</span>
+            </div>
+          </div>
+          <div class="class-slot">
+            <div class="slot-time">18:30 <small>ora</small></div>
+            <div class="slot-info">
+              <div class="slot-name">Pilates Clasic</div>
+              <span class="slot-tag orange">Toate nivelurile</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="day-card">
+        <div class="day-header">
+          <h3>Joi</h3>
+          <span class="day-sub">2 clase disponibile</span>
+        </div>
+        <div class="day-body">
+          <div class="class-slot">
+            <div class="slot-time">17:00 <small>ora</small></div>
+            <div class="slot-info">
+              <div class="slot-name">Pilates Clasic</div>
+              <span class="slot-tag orange">Toate nivelurile</span>
+            </div>
+          </div>
+          <div class="class-slot">
+            <div class="slot-time">18:30 <small>ora</small></div>
+            <div class="slot-info">
+              <div class="slot-name">Pilates cu Obiecte</div>
+              <span class="slot-tag orange">Corzi · Mingi · Bastoane · Gantere</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── OBJECTS ── -->
+<section class="objects">
+  <div class="wrap">
+    <div class="objects-intro">
+      <span class="label">Pilates cu Obiecte</span>
+      <h2>Cu ce lucrăm</h2>
+      <p>La orele de pilates cu obiecte folosim accesorii care adaugă rezistență, echilibru și varietate antrenamentului.</p>
+    </div>
+    <div class="obj-grid">
+
+      <div class="obj-card">
+        <div class="obj-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </div>
+        <div class="obj-name">Corzi Mari</div>
+        <p class="obj-desc">Rezistență și antrenament funcțional — exerciții de forță și mobilitate cu corzi de lungime extinsă.</p>
+      </div>
+
+      <div class="obj-card">
+        <div class="obj-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+          </svg>
+        </div>
+        <div class="obj-name">Corzi Mici</div>
+        <p class="obj-desc">Elasticitate și lucru izolat pe grupe musculare specifice — ideale pentru tonifiere și flexibilitate.</p>
+      </div>
+
+      <div class="obj-card">
+        <div class="obj-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 3c0 0 4 4 4 9s-4 9-4 9M3 12h18"/>
+          </svg>
+        </div>
+        <div class="obj-name">Mingi</div>
+        <p class="obj-desc">Stabilitate, echilibru și activare profundă a musculaturii core — minge de pilates și minge mică.</p>
+      </div>
+
+      <div class="obj-card">
+        <div class="obj-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="2" y1="12" x2="22" y2="12"/>
+            <line x1="12" y1="2" x2="12" y2="22"/>
+          </svg>
+        </div>
+        <div class="obj-name">Bastoane</div>
+        <p class="obj-desc">Aliniere posturală, mobilitate articulară și exerciții de coordonare și echilibru.</p>
+      </div>
+
+      <div class="obj-card">
+        <div class="obj-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2" y="9" width="5" height="6" rx="2"/>
+            <rect x="17" y="9" width="5" height="6" rx="2"/>
+            <line x1="7" y1="12" x2="17" y2="12"/>
+          </svg>
+        </div>
+        <div class="obj-name">Gantere</div>
+        <p class="obj-desc">Tonifiere și forță musculară — greutăți adaptate nivelului fiecărei cursante, de la începător la avansat.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA ── -->
+<section class="cta">
+  <div class="wrap">
+    <span class="label" style="color:rgba(255,255,255,.7);display:block;margin-bottom:.75rem;">Rezervă-ți locul</span>
+    <h2>Grupele se ocupă repede</h2>
+    <p>15–20 de locuri per oră — scrie-mi pe WhatsApp și îți confirmăm în câteva minute.</p>
+    <a class="btn-w"
+       href="https://wa.me/40745996636?text=Buna%20ziua%2C%20Mihaela!%20As%20dori%20sa%20ma%20inscriu%20la%20o%20clasa."
+       target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+        <path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.533 5.855L.057 23.215a.75.75 0 0 0 .928.928l5.36-1.476A11.953 11.953 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22.5A10.5 10.5 0 0 1 6.562 20.9l-.385-.23-3.181.875.875-3.181-.23-.385A10.5 10.5 0 1 1 12 22.5z"/>
+      </svg>
+      Înscrie-te pe WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- ─── FOOTER ── -->
+<footer>
+  <p>&copy; 2025 Pilates cu Mihaela &middot; Str. Babadag 23, Tulcea &middot;
+     <a href="tel:+40745996636">+40 745 996 636</a> &middot;
+     <a href="https://www.facebook.com/profile.php?id=100039448931757" target="_blank" rel="noopener">Facebook</a>
+  </p>
+</footer>
+
+<script>
+  const burger = document.getElementById('navBurger');
+  const navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    burger.classList.toggle('open', isOpen);
+    burger.setAttribute('aria-expanded', isOpen);
+  });
+  navLinks.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      burger.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>
+</body>
+</html>
